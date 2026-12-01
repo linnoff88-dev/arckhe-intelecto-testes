@@ -1,27 +1,29 @@
-ï»¿# Intelecto
+[![arckhe-intelecto-testes — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-intelecto-testes/)
+
+# Intelecto
 
 Agente de IA conectado ao WhatsApp via Evolution API, com LLM via OpenRouter.
 
 ```
-WhatsApp ê¢â â Evolution API ê¢â â FastAPI (webhook) ê¢â â OpenRouter (LLM) ê¢â â resposta ê¢â â Evolution API ê¢â â WhatsApp
+WhatsApp → Evolution API → FastAPI (webhook) → OpenRouter (LLM) → resposta → Evolution API → WhatsApp
 ```
 
-## PrêÂ©-requisitos
+## Pré-requisitos
 
 - Docker e Docker Compose instalados
 - Chave de API do [OpenRouter](https://openrouter.ai/)
-- Um nêÂºmero de WhatsApp para conectar ao bot
+- Um número de WhatsApp para conectar ao bot
 
-## InstalaêÂ§êÂ£o
+## Instalação
 
-### 1. Clonar o repositêÂ³rio
+### 1. Clonar o repositório
 
 ```bash
 git clone <url-do-repositorio>
 cd intelecto-testes
 ```
 
-### 2. Configurar variêÂ¡veis de ambiente
+### 2. Configurar variáveis de ambiente
 
 Copie o arquivo de exemplo e preencha com suas credenciais:
 
@@ -31,14 +33,14 @@ cp .env.example .env
 
 Edite o `.env`:
 
-| VariêÂ¡vel | DescriêÂ§êÂ£o | Exemplo |
+| Variável | Descrição | Exemplo |
 |----------|-----------|---------|
 | `OPENROUTER_API_KEY` | Chave da API do OpenRouter | `sk-or-v1-xxxx` |
 | `OPENROUTER_MODEL` | Modelo LLM a utilizar | `anthropic/claude-sonnet-4-20250514` |
 | `EVOLUTION_API_URL` | URL interna da Evolution API | `http://evolution-api:8080` |
-| `EVOLUTION_API_KEY` | Chave de autenticaêÂ§êÂ£o da Evolution API | `minha-chave-secreta` |
-| `EVOLUTION_INSTANCE_NAME` | Nome da instêÂ¢ncia do WhatsApp | `intelecto` |
-| `LOG_LEVEL` | NêÂ­vel de log | `info` |
+| `EVOLUTION_API_KEY` | Chave de autenticação da Evolution API | `minha-chave-secreta` |
+| `EVOLUTION_INSTANCE_NAME` | Nome da instância do WhatsApp | `intelecto` |
+| `LOG_LEVEL` | Nível de log | `info` |
 
 ### 3. Personalidade do agente
 
@@ -52,7 +54,7 @@ docker compose up --build
 
 Isso inicia dois containers:
 
-| Container | Porta | DescriêÂ§êÂ£o |
+| Container | Porta | Descrição |
 |-----------|-------|-----------|
 | **intelecto** | 8000 | App FastAPI (webhook + API) |
 | **evolution-api** | 8085 | Gateway WhatsApp (Evolution API v1.8.0) |
@@ -63,7 +65,7 @@ Para rodar em background:
 docker compose up --build -d
 ```
 
-Para reconstruir apenas o app apêÂ³s mudanêÂ§as no cêÂ³digo:
+Para reconstruir apenas o app após mudanças no código:
 
 ```bash
 docker compose up --build intelecto -d
@@ -71,7 +73,7 @@ docker compose up --build intelecto -d
 
 ## Conectando o WhatsApp
 
-### 1. Criar a instêÂ¢ncia na Evolution API
+### 1. Criar a instância na Evolution API
 
 Acesse o painel da Evolution API em `http://localhost:8085` ou crie via API:
 
@@ -85,16 +87,16 @@ curl -X POST http://localhost:8085/instance/create \
   }'
 ```
 
-A resposta inclui um QR Code em base64. VocêÂª tambêÂ©m pode acessar o QR Code pelo painel web.
+A resposta inclui um QR Code em base64. Você também pode acessar o QR Code pelo painel web.
 
 ### 2. Escanear o QR Code
 
 Abra o WhatsApp no celular:
-1. VêÂ¡ em **ConfiguraêÂ§êÂµes > Aparelhos conectados**
+1. Vá em **Configurações > Aparelhos conectados**
 2. Toque em **Conectar um aparelho**
 3. Escaneie o QR Code gerado
 
-### 3. Verificar conexêÂ£o
+### 3. Verificar conexão
 
 ```bash
 curl -H "apikey: SUA_EVOLUTION_API_KEY" \
@@ -103,9 +105,9 @@ curl -H "apikey: SUA_EVOLUTION_API_KEY" \
 
 O status deve ser `"open"` quando conectado.
 
-### 4. Webhook (automêÂ¡tico)
+### 4. Webhook (automático)
 
-O Intelecto configura o webhook automaticamente ao iniciar. Ele verifica se a instêÂ¢ncia existe e se o webhook estêÂ¡ apontando para `http://intelecto:8000/webhook/whatsapp`. Se nêÂ£o estiver, configura sozinho.
+O Intelecto configura o webhook automaticamente ao iniciar. Ele verifica se a instância existe e se o webhook está apontando para `http://intelecto:8000/webhook/whatsapp`. Se não estiver, configura sozinho.
 
 Caso precise configurar manualmente:
 
@@ -121,7 +123,7 @@ curl -X POST http://localhost:8085/webhook/set/intelecto \
   }'
 ```
 
-## Verificando se estêÂ¡ tudo funcionando
+## Verificando se está tudo funcionando
 
 ### Status dos containers
 
@@ -135,9 +137,9 @@ docker compose ps
 docker compose logs -f intelecto
 ```
 
-### Teste rêÂ¡pido
+### Teste rápido
 
-Envie uma mensagem para o nêÂºmero do WhatsApp conectado. Nos logs do Intelecto vocêÂª deve ver:
+Envie uma mensagem para o número do WhatsApp conectado. Nos logs do Intelecto você deve ver:
 
 ```
 INFO src.main: Mensagem de <remetente>: <texto>
@@ -152,52 +154,52 @@ pip install -r requirements.txt
 uvicorn src.main:app --reload --port 8000
 ```
 
-Neste caso, ajuste `EVOLUTION_API_URL` no `.env` para apontar para a URL acessêÂ­vel da Evolution API (ex: `http://localhost:8085`).
+Neste caso, ajuste `EVOLUTION_API_URL` no `.env` para apontar para a URL acessível da Evolution API (ex: `http://localhost:8085`).
 
 ## Estrutura do projeto
 
 ```
-ê¢âÅê¢ââ¬ê¢ââ¬ docker-compose.yml    # OrquestraêÂ§êÂ£o dos containers
-ê¢âÅê¢ââ¬ê¢ââ¬ Dockerfile            # Build do app Python
-ê¢âÅê¢ââ¬ê¢ââ¬ .env                  # VariêÂ¡veis de ambiente (nêÂ£o commitado)
-ê¢âÅê¢ââ¬ê¢ââ¬ .env.example          # Template das variêÂ¡veis
-ê¢âÅê¢ââ¬ê¢ââ¬ soul.md               # Personalidade do agente
-ê¢âÅê¢ââ¬ê¢ââ¬ requirements.txt      # DependêÂªncias Python
-ê¢âÅê¢ââ¬ê¢ââ¬ data/                 # Dados persistentes (lid_map.json, etc)
-ê¢ââê¢ââ¬ê¢ââ¬ src/
-    ê¢âÅê¢ââ¬ê¢ââ¬ main.py           # FastAPI app, webhook, lifespan
-    ê¢âÅê¢ââ¬ê¢ââ¬ config.py         # ConfiguraêÂ§êÂµes (pydantic-settings)
-    ê¢âÅê¢ââ¬ê¢ââ¬ agent/
-    ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ core.py       # Orquestrador do agente
-    ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ soul.py       # Carrega soul.md
-    ê¢âÅê¢ââ¬ê¢ââ¬ channels/
-    ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ whatsapp.py   # Cliente Evolution API (envio/recebimento)
-    ê¢ââê¢ââ¬ê¢ââ¬ llm/
-        ê¢âÅê¢ââ¬ê¢ââ¬ base.py       # Interface abstrata do LLM
-        ê¢ââê¢ââ¬ê¢ââ¬ openrouter.py # ImplementaêÂ§êÂ£o OpenRouter
+├── docker-compose.yml    # Orquestração dos containers
+├── Dockerfile            # Build do app Python
+├── .env                  # Variáveis de ambiente (não commitado)
+├── .env.example          # Template das variáveis
+├── soul.md               # Personalidade do agente
+├── requirements.txt      # Dependências Python
+├── data/                 # Dados persistentes (lid_map.json, etc)
+└── src/
+    ├── main.py           # FastAPI app, webhook, lifespan
+    ├── config.py         # Configurações (pydantic-settings)
+    ├── agent/
+    │   ├── core.py       # Orquestrador do agente
+    │   └── soul.py       # Carrega soul.md
+    ├── channels/
+    │   └── whatsapp.py   # Cliente Evolution API (envio/recebimento)
+    └── llm/
+        ├── base.py       # Interface abstrata do LLM
+        └── openrouter.py # Implementação OpenRouter
 ```
 
 ## Troubleshooting
 
-### Mensagens nêÂ£o chegam no bot
-- Verifique se a instêÂ¢ncia estêÂ¡ conectada (`connectionState` = `open`)
+### Mensagens não chegam no bot
+- Verifique se a instância está conectada (`connectionState` = `open`)
 - Verifique os logs: `docker compose logs -f intelecto`
-- O webhook êÂ© configurado automaticamente, mas confirme com:
+- O webhook é configurado automaticamente, mas confirme com:
   ```bash
   curl -H "apikey: SUA_EVOLUTION_API_KEY" http://localhost:8085/webhook/find/intelecto
   ```
 
-### Bot recebe mas nêÂ£o responde
+### Bot recebe mas não responde
 - Verifique os logs por erros na chamada ao OpenRouter
-- Confirme que `OPENROUTER_API_KEY` estêÂ¡ vêÂ¡lida no `.env`
+- Confirme que `OPENROUTER_API_KEY` está válida no `.env`
 - Verifique se o mapeamento LID existe em `data/lid_map.json`
 
-### InstêÂ¢ncia perdida apêÂ³s restart
-- A Evolution API persiste instêÂ¢ncias nos volumes Docker (`evolution_instances`, `evolution_store`)
-- Se os volumes forem removidos, êÂ© necessêÂ¡rio recriar a instêÂ¢ncia e escanear o QR Code novamente
-- O webhook serêÂ¡ reconfigurado automaticamente pelo Intelecto
+### Instância perdida após restart
+- A Evolution API persiste instâncias nos volumes Docker (`evolution_instances`, `evolution_store`)
+- Se os volumes forem removidos, é necessário recriar a instância e escanear o QR Code novamente
+- O webhook será reconfigurado automaticamente pelo Intelecto
 
-## Guia RêÂ¡pido
+## Guia Rápido
 
 ```bash
 # 1. Clonar e configurar
@@ -211,18 +213,18 @@ docker compose up --build -d
 
 # 3. Acessar o painel da Evolution API
 # Abra http://localhost:8085 no navegador
-# Crie a instêÂ¢ncia com o nome "intelecto"
-# Escaneie o QR Code no WhatsApp (ConfiguraêÂ§êÂµes > Aparelhos conectados)
+# Crie a instância com o nome "intelecto"
+# Escaneie o QR Code no WhatsApp (Configurações > Aparelhos conectados)
 
 # 4. Pronto! Mande uma mensagem no WhatsApp e o bot responde.
 
-# Comandos êÂºteis:
+# Comandos úteis:
 docker compose logs -f intelecto   # Ver logs
-docker compose restart intelecto   # Reiniciar apêÂ³s trocar .env
+docker compose restart intelecto   # Reiniciar após trocar .env
 docker compose down                # Parar tudo
 ```
 
-## PrêÂ©-requisitos por sistema operacional
+## Pré-requisitos por sistema operacional
 
 ### Linux (Ubuntu/Debian)
 
@@ -233,14 +235,14 @@ sudo apt update
 # Instalar Docker
 sudo apt install -y docker.io docker-compose-v2
 
-# Adicionar seu usuêÂ¡rio ao grupo docker (evita usar sudo)
+# Adicionar seu usuário ao grupo docker (evita usar sudo)
 sudo usermod -aG docker $USER
-# FaêÂ§a logout e login novamente para aplicar
+# Faça logout e login novamente para aplicar
 
 # Instalar Git
 sudo apt install -y git
 
-# Verificar instalaêÂ§êÂ£o
+# Verificar instalação
 docker --version
 docker compose version
 git --version
@@ -248,37 +250,37 @@ git --version
 
 ### Windows
 
-1. **Docker Desktop** ê¢â¬â Baixe e instale em [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)
-   - Durante a instalaêÂ§êÂ£o, habilite o **WSL 2** quando solicitado
-   - ApêÂ³s instalar, abra o Docker Desktop e aguarde ele iniciar
+1. **Docker Desktop** — Baixe e instale em [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)
+   - Durante a instalação, habilite o **WSL 2** quando solicitado
+   - Após instalar, abra o Docker Desktop e aguarde ele iniciar
 
-2. **Git** ê¢â¬â Baixe e instale em [git-scm.com](https://git-scm.com/)
-   - Na instalaêÂ§êÂ£o, mantenha as opêÂ§êÂµes padrêÂ£o
+2. **Git** — Baixe e instale em [git-scm.com](https://git-scm.com/)
+   - Na instalação, mantenha as opções padrão
 
-3. **Terminal** ê¢â¬â Use o **Git Bash** (instalado junto com o Git) ou o **PowerShell**
+3. **Terminal** — Use o **Git Bash** (instalado junto com o Git) ou o **PowerShell**
 
-4. **Verificar instalaêÂ§êÂ£o** ê¢â¬â Abra o terminal e rode:
+4. **Verificar instalação** — Abra o terminal e rode:
    ```bash
    docker --version
    docker compose version
    git --version
    ```
 
-ApêÂ³s instalar os prêÂ©-requisitos, siga o [Guia RêÂ¡pido](#guia-rêÂ¡pido) acima.
+Após instalar os pré-requisitos, siga o [Guia Rápido](#guia-rápido) acima.
 
-## Usando Ollama (LLM local) ê¢â¬â Futuro
+## Usando Ollama (LLM local) — Futuro
 
-O Intelecto estêÂ¡ preparado para suportar o [Ollama](https://ollama.com/) como provedor de LLM local, rodando modelos diretamente na sua mêÂ¡quina sem depender de APIs externas.
+O Intelecto está preparado para suportar o [Ollama](https://ollama.com/) como provedor de LLM local, rodando modelos diretamente na sua máquina sem depender de APIs externas.
 
 ### Requisitos de hardware
 
-| Modelo | RAM mêÂ­nima | GPU (opcional) | ObservaêÂ§êÂ£o |
+| Modelo | RAM mínima | GPU (opcional) | Observação |
 |--------|-----------|----------------|------------|
 | 7B (ex: llama3.1:8b) | 8 GB | 4 GB VRAM | Bom para testes |
-| 13B | 16 GB | 8 GB VRAM | EquilêÂ­brio qualidade/velocidade |
+| 13B | 16 GB | 8 GB VRAM | Equilíbrio qualidade/velocidade |
 | 70B | 64 GB | 24+ GB VRAM | Melhor qualidade, exige hardware potente |
 
-Com GPU NVIDIA a inferêÂªncia êÂ© significativamente mais rêÂ¡pida. Sem GPU, roda na CPU (mais lento).
+Com GPU NVIDIA a inferência é significativamente mais rápida. Sem GPU, roda na CPU (mais lento).
 
 ### Como vai funcionar
 
@@ -321,17 +323,13 @@ OLLAMA_MODEL=llama3.1:8b
 docker compose up --build -d
 ```
 
-### DiferenêÂ§as entre OpenRouter e Ollama
+### Diferenças entre OpenRouter e Ollama
 
 | | OpenRouter | Ollama |
 |---|-----------|--------|
-| **Onde roda** | Nuvem (API externa) | Local (sua mêÂ¡quina) |
+| **Onde roda** | Nuvem (API externa) | Local (sua máquina) |
 | **Custo** | Gratuito (limitado) ou pago | Gratuito (sem limites) |
 | **Privacidade** | Dados passam por terceiros | Tudo local |
 | **Velocidade** | Depende da internet | Depende do hardware |
-| **Modelos** | Centenas disponêÂ­veis | Precisa baixar cada um |
-| **Setup** | SêÂ³ precisa de API key | Precisa de hardware adequado |
-
----
-
-Projeto  - ARCKHÉe
+| **Modelos** | Centenas disponíveis | Precisa baixar cada um |
+| **Setup** | Só precisa de API key | Precisa de hardware adequado |
