@@ -45,7 +45,7 @@ WhatsApp → Evolution API → webhook POST /webhook/whatsapp → FastAPI → Op
 ## 4. Estrutura de Arquivos
 
 ```
-intelecto-testes/
+arckhe-intelecto-testes/
 ├── docker-compose.yml
 ├── Dockerfile
 ├── .env.example
