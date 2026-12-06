@@ -1,4 +1,4 @@
-[![arckhe-intelecto-testes — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-intelecto-testes/)
+[![arckhe-intelecto-testes — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-intelecto-testes/guia/)
 
 # Intelecto
 
